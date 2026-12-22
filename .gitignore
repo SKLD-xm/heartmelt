@@ -252,3 +252,5 @@ __marimo__/
 
 # Keystore files used for signing Android apps.
 /*.keystore
+.vscode/settings.json
+.DS_Store
