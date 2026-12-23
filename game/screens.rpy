@@ -4,6 +4,38 @@
 
 init offset = -1
 
+# bg shader
+# all docs 4 model rendering: https://www.renpy.org/doc/html/model.html
+define config.log_gl_shaders = True
+init python: 
+    renpy.register_shader('hm.tile',
+        glsl=300,
+        variables='''
+        uniform sampler2D tex0;
+        uniform float u_time;
+        in vec2 a_tex_coord;
+        out vec2 v_tex_coord;
+        ''',
+        vertex_201='''
+        v_tex_coord=a_tex_coord;
+        ''',
+        fragment_201='''
+        vec2 uv = fract(vec2(8.0,4.5)*v_tex_coord + 0.25*u_time);
+        fragment_color = texture2D(tex0, uv);
+        '''
+    )
+
+init python:
+    from renpy.uguu import GL_REPEAT
+    
+transform tile:
+    shader 'hm.tile'
+    gl_texture_scaling('nearest')  
+    gl_texture_wrap((GL_REPEAT, GL_REPEAT))
+    gl_mipmap(False)
+    pause 0
+    repeat
+
 
 ################################################################################
 ## Styles
@@ -354,7 +386,9 @@ screen main_menu():
     ## This ensures that any other menu screen is replaced.
     tag menu
 
-    add gui.main_menu_background
+    add "images/bg_tile.png":
+        xysize(config.screen_width, config.screen_height)
+        at tile
 
     ## This empty frame darkens the main menu.
     frame:
@@ -1551,9 +1585,11 @@ style nvl_window:
     variant "small"
     background "gui/phone/nvl.png"
 
+'''
 style main_menu_frame:
     variant "small"
     background "gui/phone/overlay/main_menu.png"
+'''
 
 style game_menu_outer_frame:
     variant "small"
