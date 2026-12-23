@@ -8,8 +8,8 @@ init offset = -1
 # all docs 4 model rendering: https://www.renpy.org/doc/html/model.html
 define config.log_gl_shaders = True
 init python: 
+    from renpy.uguu import GL_REPEAT
     renpy.register_shader('hm.tile',
-        glsl=300,
         variables='''
         uniform sampler2D tex0;
         uniform float u_time;
@@ -21,18 +21,15 @@ init python:
         ''',
         fragment_201='''
         vec2 uv = fract(vec2(8.0,4.5)*v_tex_coord + 0.25*u_time);
-        fragment_color = texture2D(tex0, uv);
+        fragment_color = texture(tex0, uv);
         '''
     )
-
-init python:
-    from renpy.uguu import GL_REPEAT
     
 transform tile:
     shader 'hm.tile'
-    gl_texture_scaling('nearest')  
-    gl_texture_wrap((GL_REPEAT, GL_REPEAT))
-    gl_mipmap(False)
+    gl_texture_scaling 'nearest' 
+    gl_texture_wrap (GL_REPEAT, GL_REPEAT)
+    gl_mipmap False 
     pause 0
     repeat
 
