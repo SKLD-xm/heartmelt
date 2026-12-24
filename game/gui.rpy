@@ -63,7 +63,7 @@ define gui.text_font = "SNPro-Regular.ttf"
 define gui.name_text_font = "SNPro-Bold.ttf"
 
 ## The font used for out-of-game text.
-define gui.interface_text_font = "SNPro-Medium.ttf"
+define gui.interface_text_font = "SNPro-Bold.ttf"
 
 ## The size of normal dialogue text.
 define gui.text_size = 33
@@ -72,7 +72,7 @@ define gui.text_size = 33
 define gui.name_text_size = 45
 
 ## The size of text in the game's user interface.
-define gui.interface_text_size = 40
+define gui.interface_text_size = 50
 
 ## The size of labels in the game's user interface.
 define gui.label_text_size = 36
@@ -260,7 +260,7 @@ define gui.notify_ypos = 68
 define gui.choice_spacing = 33
 
 ## Buttons in the navigation section of the main and game menus.
-define gui.navigation_spacing = 13
+define gui.navigation_spacing = 10
 
 ## Controls the amount of spacing between preferences.
 define gui.pref_spacing = 15

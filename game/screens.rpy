@@ -325,7 +325,7 @@ screen navigation():
         xfill False
         xpos gui.navigation_xpos
         yalign 0.85
-        spacing 60 # spacing between columns
+        spacing 45 # spacing between columns
         
         # column 1
         vbox:
@@ -407,7 +407,14 @@ screen main_menu():
     ## contents of the main menu are in the navigation screen.
     use navigation
 
+    ### main menu assets
+    add "images/kyoki_splash.png"
+    add "images/voidlien_splash.png"
+    add "images/citrust_splash.png"
+    add "images/mintlien_splash.png"
     add "images/game_logo.png" xpos 1100 yalign 0.3 
+    add "images/title_framebottom.png"
+    add "images/title_frametop.png"
 
     if gui.show_name:
 
