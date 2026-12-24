@@ -11,6 +11,7 @@ define k = Character("Kyoki")
 define c = Character("Citrust")
 define v = Character("Voidlien")
 
+
 # The game starts here.
 
 label start:
@@ -18,16 +19,10 @@ label start:
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
     # images directory to show it.
-
     scene bg lab
 
-    # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
-    # directory.
-
-    show eileen happy
-
-    # These display lines of dialogue.
+    ## show mars happy
+    with dissolve
 
     "I'm Toby. I like to play and draw."
 
