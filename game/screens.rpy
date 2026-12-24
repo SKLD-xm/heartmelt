@@ -21,7 +21,7 @@ init python:
         v_tex_coord=a_tex_coord;
         ''',
         fragment_201='''
-        vec2 uv = fract(vec2(8.0,4.5)*v_tex_coord + 0.25*u_time);
+        vec2 uv = fract(vec2(8.0,4.5)*v_tex_coord + 0.25*(u_time));
         fragment_color = texture(tex0, uv);
         '''
     )
@@ -33,9 +33,13 @@ init python:
     
 transform tile:
     shader 'hm.tile'
+    subpixel True
     gl_texture_scaling 'nearest' 
     gl_texture_wrap (GL_REPEAT, GL_REPEAT)
     gl_mipmap False 
+    matrixcolor HueMatrix(0) 
+    ease 3.55 matrixcolor HueMatrix(64) 
+    ease 1.25 matrixcolor HueMatrix(0) 
     pause 0
     repeat
 
