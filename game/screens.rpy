@@ -320,10 +320,12 @@ screen navigation():
     # container for all buttons
     hbox:
         style_prefix "navigation"
-
+        
+        xsize None
+        xfill False
         xpos gui.navigation_xpos
-        yalign 0.8
-        spacing 50 # spacing between columns
+        yalign 0.85
+        spacing 60 # spacing between columns
         
         # column 1
         vbox:
@@ -372,11 +374,14 @@ style navigation_button is gui_button
 style navigation_button_text is gui_button_text
 
 style navigation_button:
-    size_group "navigation"
+    xfill False
+    xsize None
+    # size_group "navigation"
     properties gui.button_properties("navigation_button")
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    outlines [ (6, "#FFFFFF", 0, 0) ]
 
 
 ## Main Menu screen ############################################################
