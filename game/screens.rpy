@@ -316,49 +316,56 @@ style quick_button_text:
 ## to other menus, and to start the game.
 
 screen navigation():
-
-    vbox:
+    
+    # container for all buttons
+    hbox:
         style_prefix "navigation"
 
         xpos gui.navigation_xpos
-        yalign 0.5
+        yalign 0.8
+        spacing 50 # spacing between columns
+        
+        # column 1
+        vbox:
+            spacing gui.navigation_spacing
+            
+            if main_menu:
+                textbutton _("Start") action Start()
 
-        spacing gui.navigation_spacing
+            else:
 
-        if main_menu:
+                textbutton _("History") action ShowMenu("history")
 
-            textbutton _("Start") action Start()
+                textbutton _("Save") action ShowMenu("save")
 
-        else:
+            textbutton _("Load") action ShowMenu("load")
 
-            textbutton _("History") action ShowMenu("history")
+        # column 2
+        vbox:
+            spacing gui.navigation_spacing
+        
+            textbutton _("Preferences") action ShowMenu("preferences")
 
-            textbutton _("Save") action ShowMenu("save")
+            if _in_replay:
 
-        textbutton _("Load") action ShowMenu("load")
+                textbutton _("End Replay") action EndReplay(confirm=True)
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+            elif not main_menu:
 
-        if _in_replay:
+                textbutton _("Main Menu") action MainMenu()
 
-            textbutton _("End Replay") action EndReplay(confirm=True)
+                textbutton _("About") action ShowMenu("about")
 
-        elif not main_menu:
+            if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
-            textbutton _("Main Menu") action MainMenu()
+                ## Help isn't necessary or relevant to mobile devices.
+                textbutton _("Help") action ShowMenu("help")
 
-        textbutton _("About") action ShowMenu("about")
+            if renpy.variant("pc"):
 
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+                ## The quit button is banned on iOS and unnecessary on Android and
+                ## Web.
+                textbutton _("Quit") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
@@ -394,6 +401,8 @@ screen main_menu():
     ## The use statement includes another screen inside this one. The actual
     ## contents of the main menu are in the navigation screen.
     use navigation
+
+    add "images/game_logo.png" xpos 1100 yalign 0.3 
 
     if gui.show_name:
 
