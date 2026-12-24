@@ -33,6 +33,23 @@ transform tile:
     pause 0
     repeat
 
+transform hover:
+    subpixel True
+    yoffset 0
+    xoffset 15
+    xpos 1500
+    ypos 675
+    xanchor 0.5
+    yanchor 1.0
+    parallel:
+        easeout 0.625 yoffset -15
+        ease 1.25 yoffset 15
+        easein 0.625 yoffset 0
+        repeat
+    parallel:
+        ease 2.5 xoffset -15
+        ease 2.5 xoffset 15
+        repeat
 
 ################################################################################
 ## Styles
@@ -412,7 +429,9 @@ screen main_menu():
     add "images/voidlien_splash.png"
     add "images/citrust_splash.png"
     add "images/mintlien_splash.png"
-    add "images/game_logo.png" xpos 1100 yalign 0.3 
+    add "images/game_logo.png": 
+        xpos 1100 yalign 0.3 
+        at hover
     add "images/title_framebottom.png"
     add "images/title_frametop.png"
 
