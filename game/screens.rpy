@@ -3,10 +3,13 @@
 ################################################################################
 
 init offset = -1
+define af = renpy.audio.filter
+
 
 # bg shader
 # all docs 4 model rendering: https://www.renpy.org/doc/html/model.html
 define config.log_gl_shaders = True
+
 init python: 
     from renpy.uguu import GL_REPEAT
     import math
@@ -50,11 +53,26 @@ transform hover:
 
 transform scroll:
     subpixel True
-    gl_texture_scaling 'nearest' 
     gl_texture_wrap (GL_REPEAT, GL_REPEAT)
     xpan 0
-    linear 32 xpan 360.0
+    linear 128 xpan 360.0
     repeat
+
+transform appear(depth, x, z):
+    subpixel True
+    align (0.5, 0.5)
+    transform_anchor True
+    subpixel True
+    yoffset 1200 * depth
+    xoffset (740 - target_x) * depth * 0.5
+    zoom target_scale * 0.75
+    time 1.0
+    parallel:
+        ease 1.75 yoffset 0
+    parallel:
+        pause 0.75
+        ease 1.5 zoom target_scale xoffset 0
+
 
 ################################################################################
 ## Styles
@@ -413,10 +431,8 @@ style navigation_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
 screen main_menu():
-
     ## This ensures that any other menu screen is replaced.
     tag menu
-
     add "images/bg_tile.png":
         xysize(config.screen_width, config.screen_height)
         at tile
@@ -430,10 +446,14 @@ screen main_menu():
     use navigation
 
     ### main menu assets
-    add "images/kyoki_splash.png"
-    add "images/voidlien_splash.png"
-    add "images/citrust_splash.png"
-    add "images/mintlien_splash.png"
+    add "images/kyoki_splash.png":
+        at appear(1, 2)
+    add "images/voidlien_splash.png":
+        at appear(3, 2.5)
+    add "images/citrust_splash.png":
+        at appear(2, 1.5)
+    add "images/mintlien_splash.png":
+        at appear(1, 1)
     add "images/game_logo.png": 
         xpos 1100 yalign 0.3 
         at hover
@@ -808,7 +828,6 @@ style slot_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#preferences
 
 screen preferences():
-
     tag menu
 
     use game_menu(_("Preferences"), scroll="viewport"):
