@@ -75,7 +75,19 @@ transform appear(z, x, z2):
         easein_cubic 1.75 yoffset 0
     parallel:
         pause 0.1
-        ease_quint 1.5 zoom z2 xoffset 0
+        ease 1.5 zoom z2 xoffset 0
+    
+transform slide(t):
+    subpixel True
+    xoffset 1000
+    time t
+    easein_cubic 2 xoffset 0
+
+transform vslide(t, s=1):
+    subpixel True
+    yoffset 250*s
+    time t
+    easein_quint 1 yoffset 0
 
 image kyoki:
     "images/kyoki_splash.png"
@@ -386,7 +398,7 @@ screen navigation():
         xpos gui.navigation_xpos
         yalign 0.85
         spacing 45 # spacing between columns
-        
+        at slide(0.95)
         # column 1
         vbox:
             spacing gui.navigation_spacing
@@ -472,12 +484,12 @@ screen main_menu():
     add "mintlien"
     add "images/game_logo.png": 
         xpos 1100 yalign 0.3 
-        at hover
+        at hover, slide(0.85)
 
     add "images/title_framebottom.png":
-        at scroll
+        at scroll, vslide(0.75)
     add "images/title_frametop.png":
-        at scroll
+        at scroll, vslide(0.75, -1)
 
     if gui.show_name:
 
