@@ -77,7 +77,7 @@ label start:
     "Suddenly, following Dr. Mars's instructions doesn't seem so bad anymore."
     "I begin to consider heading towards the Mars Blaster, and suddenly I'm there."
 
-    d "There we go, friend! Now, the ray is already directed toward the window, so just flip that
+    d "There we go, [pname]! Now, the ray is already directed toward the window, so just flip that
     large green switch to turn it on."
     pause 1.0
     d "{i}Hey!{/i} Careful with pulling it, yeah?! That switch alone costs a hundred bucks!"
