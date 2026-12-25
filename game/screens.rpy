@@ -287,7 +287,7 @@ style quick_button_text:
 ## to other menus, and to start the game.
 
 screen fade(d, t):
-    add "bg block"
+    add Solid("#0d203a")
     timer t action [Hide("bg block"), d]
 
 screen navigation():
@@ -304,7 +304,10 @@ screen navigation():
             spacing gui.navigation_spacing
             
             if main_menu:
-                textbutton _("Start") action Show("fade", d=Start(), t=1.5, transition=dissolve)
+                textbutton _("Start") action [
+                    Function(renpy.music.set_audio_filter, "music", af.Lowpass(440), replace=True, duration=2.0),
+                    Show("fade", d=Start(), t=1.0, transition=Dissolve(0.75, time_warp=_warper.ease))    
+                ]
 
             else:
 
