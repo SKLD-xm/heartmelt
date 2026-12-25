@@ -24,7 +24,7 @@ init python:
         v_tex_coord=a_tex_coord;
         ''',
         fragment_201='''
-        vec2 uv = fract(vec2(8.0,4.5)*v_tex_coord + 0.25*(u_time));
+        vec2 uv = vec2(8.0,4.5)*v_tex_coord + 0.25*(u_time);
         fragment_color = texture(tex0, uv);
         '''
     )
@@ -35,16 +35,23 @@ init python:
         return 0
     
 transform tile:
-    shader 'hm.tile'
     subpixel True
+    mesh True
     gl_texture_scaling 'nearest' 
     gl_texture_wrap (GL_REPEAT, GL_REPEAT)
-    gl_mipmap False 
-    matrixcolor HueMatrix(0) 
-    ease 3.55 matrixcolor HueMatrix(64) 
-    ease 1.25 matrixcolor HueMatrix(0) 
-    pause 0
-    repeat
+    block:
+        parallel:
+            pause 0.55
+            ypan 0
+            ease_cubic 1.75 ypan 360
+            ypan 0 # for some reason this being >0 lags like crazy
+        parallel:
+            shader 'hm.tile'
+            matrixcolor HueMatrix(0) 
+            ease 3.55 matrixcolor HueMatrix(64) 
+            ease 1.25 matrixcolor HueMatrix(0) 
+            pause 0
+            repeat
 
 transform hover:
     subpixel True
@@ -58,21 +65,34 @@ transform scroll:
     linear 128 xpan 360.0
     repeat
 
-transform appear(depth, x, z):
+transform appear(z, x, z2):
     subpixel True
-    align (0.5, 0.5)
-    transform_anchor True
-    subpixel True
-    yoffset 1200 * depth
-    xoffset (740 - target_x) * depth * 0.5
-    zoom target_scale * 0.75
+    yoffset 1200 * z
+    xoffset (614 - x) * z * 0.2
+    zoom z2 * 0.89
     time 1.0
     parallel:
-        ease 1.75 yoffset 0
+        easein_cubic 1.75 yoffset 0
     parallel:
-        pause 0.75
-        ease 1.5 zoom target_scale xoffset 0
+        pause 0.1
+        ease_quint 1.5 zoom z2 xoffset 0
 
+image kyoki:
+    "images/kyoki_splash.png"
+    xcenter 784 ycenter 588 zoom 0.90
+    appear(0.90, 784, 1.00)
+image voidlien:
+    "images/voidlien_splash.png"
+    xcenter 350 ycenter 600 zoom 0.93
+    appear(0.93, 350, 1.00)
+image citrust:
+    "images/citrust_splash.png"
+    xcenter 472 ycenter 790 zoom 0.97
+    appear(0.97, 472, 1.00)
+image mintlien:
+    "images/mintlien_splash.png"
+    xcenter 850 ycenter 784 zoom 1.00
+    appear(1.00, 850, 1.00)
 
 ################################################################################
 ## Styles
@@ -446,17 +466,14 @@ screen main_menu():
     use navigation
 
     ### main menu assets
-    add "images/kyoki_splash.png":
-        at appear(1, 2)
-    add "images/voidlien_splash.png":
-        at appear(3, 2.5)
-    add "images/citrust_splash.png":
-        at appear(2, 1.5)
-    add "images/mintlien_splash.png":
-        at appear(1, 1)
+    add "kyoki"
+    add "voidlien"
+    add "citrust" 
+    add "mintlien"
     add "images/game_logo.png": 
         xpos 1100 yalign 0.3 
         at hover
+
     add "images/title_framebottom.png":
         at scroll
     add "images/title_frametop.png":
