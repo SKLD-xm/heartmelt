@@ -5,6 +5,7 @@
 
 define d = Character("Dr. Mars")
 define mc = Character("Inv")
+define q = Character("???")
 # define ? = Character("[Noel's name of choice]")
 define m = Character("Mintlien")
 define k = Character("Kyoki")

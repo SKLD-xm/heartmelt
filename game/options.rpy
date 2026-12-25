@@ -72,7 +72,7 @@ define config.gl_resize = False
 ## transition should be used.
 
 ## Preset transitions
-define fadehold = Fade(1.0, 0.7, 2.0, color="#182541")
+define fadehold = Fade(1.0, 0.7, 2.0, color="#0f203b")
 
 ## Entering or exiting the game menu.
 
