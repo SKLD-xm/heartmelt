@@ -3,12 +3,16 @@
 ################################################################################
 
 init offset = -1
+define af = renpy.audio.filter
+
 
 # bg shader
 # all docs 4 model rendering: https://www.renpy.org/doc/html/model.html
 define config.log_gl_shaders = True
+
 init python: 
     from renpy.uguu import GL_REPEAT
+    import math
     renpy.register_shader('hm.tile',
         variables='''
         uniform sampler2D tex0;
@@ -20,19 +24,87 @@ init python:
         v_tex_coord=a_tex_coord;
         ''',
         fragment_201='''
-        vec2 uv = fract(vec2(8.0,4.5)*v_tex_coord + 0.25*u_time);
+        vec2 uv = vec2(8.0,4.5)*v_tex_coord + 0.25*(u_time);
         fragment_color = texture(tex0, uv);
         '''
     )
+
+    def lissajous(trans, st, at):
+        trans.xoffset = 15*math.sin(st)
+        trans.yoffset = 15*math.sin(st)*math.cos(st)
+        return 0
     
 transform tile:
-    shader 'hm.tile'
+    subpixel True
+    mesh True
     gl_texture_scaling 'nearest' 
     gl_texture_wrap (GL_REPEAT, GL_REPEAT)
-    gl_mipmap False 
-    pause 0
+    block:
+        parallel:
+            pause 0.55
+            ypan 0
+            ease_cubic 1.75 ypan 360
+            ypan 0 # for some reason this being >0 lags like crazy
+        parallel:
+            shader 'hm.tile'
+            matrixcolor HueMatrix(0) 
+            ease 3.55 matrixcolor HueMatrix(64) 
+            ease 1.25 matrixcolor HueMatrix(0) 
+            pause 0
+            repeat
+
+transform hover:
+    subpixel True
+    xpos 1175
+    function lissajous
+
+transform scroll:
+    subpixel True
+    gl_texture_wrap (GL_REPEAT, GL_REPEAT)
+    xpan 0
+    linear 128 xpan 360.0
     repeat
 
+transform appear(z, x, z2):
+    subpixel True
+    yoffset 1200 * z
+    xoffset (614 - x) * z * 0.2
+    zoom z2 * 0.89
+    time 1.0
+    parallel:
+        easein_cubic 1.75 yoffset 0
+    parallel:
+        pause 0.1
+        ease 1.5 zoom z2 xoffset 0
+    
+transform slide(t):
+    subpixel True
+    xoffset 1000
+    time t
+    easein_cubic 2 xoffset 0
+
+transform vslide(t, s=1):
+    subpixel True
+    yoffset 250*s
+    time t
+    easein_quint 1 yoffset 0
+
+image kyoki:
+    "images/kyoki_splash.png"
+    xcenter 784 ycenter 588 zoom 0.90
+    appear(0.90, 784, 1.00)
+image voidlien:
+    "images/voidlien_splash.png"
+    xcenter 350 ycenter 600 zoom 0.93
+    appear(0.93, 350, 1.00)
+image citrust:
+    "images/citrust_splash.png"
+    xcenter 472 ycenter 790 zoom 0.97
+    appear(0.97, 472, 1.00)
+image mintlien:
+    "images/mintlien_splash.png"
+    xcenter 850 ycenter 784 zoom 1.00
+    appear(1.00, 850, 1.00)
 
 ################################################################################
 ## Styles
@@ -316,60 +388,72 @@ style quick_button_text:
 ## to other menus, and to start the game.
 
 screen navigation():
-
-    vbox:
+    
+    # container for all buttons
+    hbox:
         style_prefix "navigation"
-
+        
+        xsize None
+        xfill False
         xpos gui.navigation_xpos
-        yalign 0.5
+        yalign 0.85
+        spacing 45 # spacing between columns
+        at slide(0.95)
+        # column 1
+        vbox:
+            spacing gui.navigation_spacing
+            
+            if main_menu:
+                textbutton _("Start") action Start()
 
-        spacing gui.navigation_spacing
+            else:
 
-        if main_menu:
+                textbutton _("History") action ShowMenu("history")
 
-            textbutton _("Start") action Start()
+                textbutton _("Save") action ShowMenu("save")
 
-        else:
+            textbutton _("Load") action ShowMenu("load")
 
-            textbutton _("History") action ShowMenu("history")
+        # column 2
+        vbox:
+            spacing gui.navigation_spacing
+        
+            textbutton _("Preferences") action ShowMenu("preferences")
 
-            textbutton _("Save") action ShowMenu("save")
+            if _in_replay:
 
-        textbutton _("Load") action ShowMenu("load")
+                textbutton _("End Replay") action EndReplay(confirm=True)
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+            elif not main_menu:
 
-        if _in_replay:
+                textbutton _("Main Menu") action MainMenu()
 
-            textbutton _("End Replay") action EndReplay(confirm=True)
+                textbutton _("About") action ShowMenu("about")
 
-        elif not main_menu:
+            if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
-            textbutton _("Main Menu") action MainMenu()
+                ## Help isn't necessary or relevant to mobile devices.
+                textbutton _("Help") action ShowMenu("help")
 
-        textbutton _("About") action ShowMenu("about")
+            if renpy.variant("pc"):
 
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+                ## The quit button is banned on iOS and unnecessary on Android and
+                ## Web.
+                textbutton _("Quit") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
 
 style navigation_button:
-    size_group "navigation"
+    xfill False
+    xsize None
+    # size_group "navigation"
     properties gui.button_properties("navigation_button")
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    outlines [ (6, "#FFFFFF", 0, 0) ]
 
 
 ## Main Menu screen ############################################################
@@ -379,10 +463,8 @@ style navigation_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
 screen main_menu():
-
     ## This ensures that any other menu screen is replaced.
     tag menu
-
     add "images/bg_tile.png":
         xysize(config.screen_width, config.screen_height)
         at tile
@@ -394,6 +476,20 @@ screen main_menu():
     ## The use statement includes another screen inside this one. The actual
     ## contents of the main menu are in the navigation screen.
     use navigation
+
+    ### main menu assets
+    add "kyoki"
+    add "voidlien"
+    add "citrust" 
+    add "mintlien"
+    add "images/game_logo.png": 
+        xpos 1100 yalign 0.3 
+        at hover, slide(0.85)
+
+    add "images/title_framebottom.png":
+        at scroll, vslide(0.75)
+    add "images/title_frametop.png":
+        at scroll, vslide(0.75, -1)
 
     if gui.show_name:
 
@@ -503,7 +599,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
                     transclude
 
-    use navigation
+    # use navigation
 
     textbutton _("Return"):
         style "return_button"
@@ -761,7 +857,6 @@ style slot_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#preferences
 
 screen preferences():
-
     tag menu
 
     use game_menu(_("Preferences"), scroll="viewport"):
