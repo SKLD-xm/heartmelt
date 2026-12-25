@@ -27,6 +27,8 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
+    hover_sound "audio/sfx/nav-hover.wav"
+    activate_sound "audio/sfx/nav-activate.wav"
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -287,7 +289,7 @@ style quick_button_text:
 ## to other menus, and to start the game.
 
 screen fade(d, t):
-    add Solid("#0d203a")
+    add "images/bg block.png"
     timer t action [Hide("bg block"), d]
 
 screen navigation():
@@ -306,11 +308,10 @@ screen navigation():
             if main_menu:
                 textbutton _("Start") action [
                     Function(renpy.music.set_audio_filter, "music", af.Lowpass(440), replace=True, duration=2.0),
-                    Show("fade", d=Start(), t=1.0, transition=Dissolve(0.75, time_warp=_warper.ease))    
+                    Show("fade", d=Start(), t=1.0, transition=Dissolve(2, time_warp=_warper.ease))    
                 ]
 
             else:
-
                 textbutton _("History") action ShowMenu("history")
 
                 textbutton _("Save") action ShowMenu("save")
