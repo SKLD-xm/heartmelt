@@ -306,10 +306,10 @@ screen navigation():
             spacing gui.navigation_spacing
             
             if main_menu:
-                textbutton _("Start") action [
-                    Function(renpy.music.set_audio_filter, "music", af.Lowpass(440), replace=True, duration=2.0),
-                    Show("fade", d=Start(), t=1.0, transition=Dissolve(2, time_warp=_warper.ease))    
-                ]
+                textbutton _("Start") activate_sound "audio/sfx/select.wav" action [
+                    Function(renpy.music.set_audio_filter, "music", af.Lowpass(440), replace=True, duration=0.5), Stop("music", fadeout=1.0),
+                    Show("fade", d=Start(), t=1.0, transition=Dissolve(0.75, time_warp=_warper.ease))    
+                ] 
 
             else:
                 textbutton _("History") action ShowMenu("history")
