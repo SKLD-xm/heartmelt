@@ -103,6 +103,8 @@ label start:
     q "I trained the blaster's AI off of anime girls."
 
     "I can't stay awake any longer... I think I'm going to..."
-    # This ends the game.
 
+    scene bg block with Dissolve(1.0)
+    
+    # This ends the game.
     return

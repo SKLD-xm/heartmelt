@@ -317,6 +317,8 @@ screen navigation():
                 textbutton _("Save") action ShowMenu("save")
 
             textbutton _("Load") action ShowMenu("load")
+            
+            textbutton _("About") action ShowMenu("about")
 
         # column 2
         vbox:
