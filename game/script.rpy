@@ -20,7 +20,7 @@ label start:
 ########################################################################################
 ###############      PROLOGUE
 ########################################################################################
-    pause 2
+    pause 3
     q "Are you ready?"
     mc "Err.. yes...? What exactly is this?"
     q "My dear friend, this is SCIENCE!"
@@ -29,11 +29,11 @@ label start:
     q "Our Mars Blaster 3 turns anything around you into a human just like you, friend. 
     You're lucky I selected you for such an momentous occasion. Take a gander, will you?"
     
-    scene bg lab with Dissolve(1.0)
+    scene bg testroom with Dissolve(1.0)
 
     "Dr. Mars is looking at me with expecting eyes."
     "I didn't sign up for this at all... but I guess it's better than fetching coffee for my supervisors."
-    "I shift my gaze to the looming presence behind her."
+    "I shift my gaze to the looming presence behind me."
     "The.. \"Blaster\" is huge. It takes up most of the room. 
     Strange noises are emanating from it, and suddenly I'm not too sure about this whole thing."
 
