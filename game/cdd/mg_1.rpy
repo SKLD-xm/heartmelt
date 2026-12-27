@@ -1,13 +1,11 @@
 init python:
     import math
 
-    ### Hardcode the .get_size() stuff later!
-
     class MinigameMintlien(renpy.Displayable):
         ### custom private callbacks 4 transform!! god I love easing
         @staticmethod 
         def _mv(t, /):
-            return _warper.easeout_cubic(min(1.0, t/2.0))
+            return _warper.easein_quint(min(1.0, t/2.0))
 
         def __init__(self, **kwargs):
             
@@ -36,10 +34,10 @@ init python:
 
             if self.clock[0][0] >= self.clock[0][1]:
                 self.girl_pos_ease[0] = self.girl_pos
-                self.girl_pos_ease[1] = renpy.random.randint(0, self.width)    
+                self.girl_pos_ease[1] = renpy.random.randint(150, 1450)    
                 self.clock[0][0] -= self.clock[0][1]
             
-            self.girl_pos = self.girl_pos_ease[0] + (self.girl_pos_ease[1] - self.girl_pos_ease[0]) * self._mv(self.clock[0][0])
+            self.girl_pos = lerp(self.ease[0], self.clock[1], self.clock[0][0])
 
             r = renpy.Render(self.width, self.height)
             
@@ -49,7 +47,7 @@ init python:
 
             r.blit(r_bg, (0, 0))
             r.blit(r_girl, (self.girl_pos, 100))
-            r.blit(r_bsk, (self.bsk_pos, self.height - r_bsk.get_size()[1])) 
+            r.blit(r_bsk, (self.bsk_pos, self.height - 300)) 
 
             renpy.redraw(self, 0)
             return r
