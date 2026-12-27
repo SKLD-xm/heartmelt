@@ -181,9 +181,9 @@ label start:
     d "Anyway, come as soon as you can! Important SCIENCE needs to be done!"
 
     mc "Okay... sure, I'll be there soon."
-    pause 0.5
+    pause 1.0
     "I don't get a response from Dr. Mars."
-    pause 0.5
+    pause 1.0
 
     d "HEY! THE PURPLE ONE'S OUT AGAIN!!! ANDY, YOU INCOMPETENT FOOL!!!!"
     "She hangs up the phone."
