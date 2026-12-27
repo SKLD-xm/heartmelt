@@ -82,7 +82,8 @@ init python:
                 if _[0].y >= self.height:
                     continue
                 if _[0].colliderect(self.bsk_rect):
-                    print("got it") 
+                    print("got it")
+                    # do smth idk 
                 else:
                     r_obj = renpy.render(self.obj, width, height, st, at)
                     r.blit(r_obj, (_[0].x, _[0].y))  
