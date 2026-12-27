@@ -11,9 +11,10 @@ init python:
         def _mv(t, /):
             return _warper.easein_quint(min(1.0, t/2.0))
 
-        @staticmethod 
-        def _fall(t, /):
-            return _warper.easeout_quint(min(1.0, t/2.0))
+        @staticmethod
+        def _up(a, h, k, t) -> float:
+            return -a*(t-math.sqrt(k/a))**2 + k
+
 
         def __init__(self, **kwargs):
             
@@ -30,28 +31,38 @@ init python:
             self.girl = Solid("#00F", xysize=(75, 75))
             self.bsk = Solid("#F00", xysize=(300,150))
             self.obj = Solid("#0F0", xysize=(100,100))
-            self.bsk_rect = pygame.Rect((0, 0), (300, 150))
+            self.bsk_rect = pygame.Rect((0, -100), (300, 150))
 
             self.st_1 = None
-            self.clock = [[0, 2], [0, 4]]
+            self.clock = {
+                "move": [0, 2], 
+                "object": [0, 2]
+            }
 
             self.instances = []
+            self.clean = []
 
         def render(self, width, height, st, at):
+
+            self.instances = self.clean
+            self.clean = []
 
             if self.st_1 is None:
                 self.st_1 = st
             
-            self.clock[0][0] += st - self.st_1
-            self.clock[1][0] += st - self.st_1
+            delta = st - self.st_1
+            self.clock["move"][0] += delta
+            self.clock["object"][0] += delta
+            for _ in self.instances:
+                _[1] += delta 
             self.st_1 = st
             
-            if self.clock[0][0] >= self.clock[0][1]:
+            if self.clock["move"][0] >= self.clock["move"][1]:
                 self.girl_pos_ease[0] = self.girl_pos
                 self.girl_pos_ease[1] = renpy.random.randint(150, 1450)    
-                self.clock[0][0] -= self.clock[0][1]
+                self.clock["move"][0] -= self.clock["move"][1]
             
-            self.girl_pos = lerp(self.girl_pos_ease[0], self.girl_pos_ease[1], self._mv, self.clock[0][0])
+            self.girl_pos = lerp(self.girl_pos_ease[0], self.girl_pos_ease[1], self._mv, self.clock["move"][0])
 
             r = renpy.Render(self.width, self.height)
             
@@ -63,13 +74,16 @@ init python:
             r.blit(r_girl, (self.girl_pos, 100))
             r.blit(r_bsk, (self.bsk_pos, self.height - 150)) 
 
-            if self.clock[1][0] >= self.clock[1][1]:
-                self.clock[1][0] -= self.clock[1][1]
-                self.instances.append(pygame.Rect())
+            if self.clock["object"][0] >= self.clock["object"][1]:
+                self.instances.append([pygame.Rect((self.girl_pos, 0), (100, 100)), 0])
+                self.clock["object"][0] -= self.clock["object"][1]
 
             for _ in self.instances:
                 r_obj = renpy.render(self.obj, width, height, st, at)
-                r.blit(_, (self.girl_pos, 0)) 
+                if _[0].y < self.height:
+                    _[0].y = up()
+                    r.blit(r_obj, (_[0].x, _[0].y))  
+                    self.clean.append(_)
 
             renpy.redraw(self, 0)
             return r
