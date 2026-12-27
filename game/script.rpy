@@ -20,7 +20,7 @@ label start:
 ########################################################################################
 ###############      PROLOGUE
 ########################################################################################
-    pause 2
+    pause 3
     q "Are you ready?"
     mc "Err.. yes...? What exactly is this?"
     q "My dear friend, this is SCIENCE!"
@@ -29,11 +29,11 @@ label start:
     q "Our Mars Blaster 3 turns anything around you into a human just like you, friend. 
     You're lucky I selected you for such an momentous occasion. Take a gander, will you?"
     
-    scene bg lab with Dissolve(1.0)
+    scene bg test with Dissolve(1.0)
 
     "Dr. Mars is looking at me with expecting eyes."
     "I didn't sign up for this at all... but I guess it's better than fetching coffee for my supervisors."
-    "I shift my gaze to the looming presence behind her."
+    "I shift my gaze to the looming presence behind me."
     "The.. \"Blaster\" is huge. It takes up most of the room. 
     Strange noises are emanating from it, and suddenly I'm not too sure about this whole thing."
 
@@ -105,6 +105,99 @@ label start:
     "I can't stay awake any longer... I think I'm going to..."
 
     scene bg block with Dissolve(1.0)
+    pause 5.0
+
+    ###################################################################
+    #### DAY 1
+    ###################################################################
+
+    scene bg room with Dissolve(1.0)
+    pause 1.0
+    "I wake up in my room."
+
+    mc "Urgh... What happened?"
+    "I think I got sent over by my supervisors to help Dr. Mars with some testing, but I can't
+    recall anything after that."
+    "I lie on my head, feeling a lingering headache from yesterday's occurences."
+
+    play sound "audio/phone.ogg"
+    
+    mc "Oh, my phone..."
+    mc "Hello?"
+
+    d "Wakey wakey, eggs and bakey!!"
+    d "How ya feeling, friend?!"
+
+    mc "Dr. Mars, is that you?!"
+
+    d "You bet! Do you remember anything from yesterday?"
+
+    mc "Uh... no.. not really."
+
+    d "Good."
+    pause 0.5
+    d "Anyway, I need you back to work ASAP, buddy!"
+
+    mc "Urgh... Alright... but why are you calling me? And what even happened yesterday?"
+
+    d "Don't worry your little head about it!"
+    d "I need your help again at the lab."
+    d "Yesterday we trialed our new Mars Blaster, and we got some interesting results! 
+    We've turned 4 scoops of my favorite ice cream flavors into real-life anime girls!!!"
+
+    "Uh... what..? I mean, this {i}is{/i} the Mars Institute... I guess anything could happen."
+
+    mc "What does this have to do with me, though?"
+
+    d "Well, I'd like to study how they interact with other humans. My schedule is packed, though...
+    I have moonrock tasting later today! Exciting stuff."
+
+    "Jeez, I guess stuff like this is just an average day for her."
+
+    d "I'd rather you spend one-on-one time with them, though, so you'll have to choose one."
+    d "Let's see... your options are..."
+    d "Mintlien, Kyoki, Citrust, and Voidlien. Who named these guys...? Well, they do sound kind of
+    cute."
+    d "You got all this, pal?"
+
+    mc "Um, I think so."
+    "So you're telling me I have to spend my day with a lab freak..."
+    "I guess I have no choice but to go along with it."
+    
+    "Who should I pick...?"
+    menu:
+        "Mintlien":
+            mc "I'll go with Mintlien."
+        "Kyoki":
+            mc "I'll go with Kyoki."
+        "Citrust":
+            mc "I'll go with Citrust."
+        "Voidlien":
+            mc "I'll go with Voidlien."
+
+    d "Good choice!"
+    pause 0.7
+    d "I don't know why I said that. I don't actually care who you pick."
+    d "Anyway, come as soon as you can! Important SCIENCE needs to be done!"
+
+    mc "Okay... sure, I'll be there soon."
+    pause 1.0
+    "I don't get a response from Dr. Mars."
+    pause 1.0
+
+    d "HEY! THE PURPLE ONE'S OUT AGAIN!!! ANDY, YOU INCOMPETENT FOOL!!!!"
+    "She hangs up the phone."
+
+    mc "Sigh... well, whatever pays the bills, I guess. Time to head to the lab."
+
+    scene bg block with Dissolve (1.0)
+    pause 2.0
+
+    "Thank you for playing!"
+    "As of now, Heartmelt is in its early stages."
+    "Will you ever meet the elusive anime girls created from ice cream? Who knows!"
+    "Feel free to enjoy the games in the \"Games\" tab in the main menu."
+    "Bye."
     
     # This ends the game.
     return
