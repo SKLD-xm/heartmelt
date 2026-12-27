@@ -339,7 +339,7 @@ screen navigation():
             if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
                 ## Help isn't necessary or relevant to mobile devices.
-                textbutton _("Help") action ShowMenu("help")
+                textbutton _("Games") action ShowMenu("games")
 
             if renpy.variant("pc"):
 
@@ -1003,7 +1003,26 @@ style history_label_text:
     xalign 0.5
 
 
-## Help screen #################################################################
+## Games screen #################################################################
+
+screen games():
+
+    tag menu
+
+    use game_menu(_("Games"), scroll="viewport"):
+        style_prefix "about"
+
+        vbox:
+            spacing 20
+            label _("Select a game.")
+
+
+
+
+
+
+
+## Help screen (Hidden for now) #################################################################
 ##
 ## A screen that gives information about key and mouse bindings. It uses other
 ## screens (keyboard_help, mouse_help, and gamepad_help) to display the actual

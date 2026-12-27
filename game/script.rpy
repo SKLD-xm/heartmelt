@@ -196,7 +196,7 @@ label start:
     "Thank you for playing!"
     "As of now, Heartmelt is in its early stages."
     "Will you ever meet the elusive anime girls created from ice cream? Who knows!"
-    "Feel free to enjoy the games in the \"games\" tab in the main menu."
+    "Feel free to enjoy the games in the \"Games\" tab in the main menu."
     "Bye."
     
     # This ends the game.
