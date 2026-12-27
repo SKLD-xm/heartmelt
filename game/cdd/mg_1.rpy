@@ -96,13 +96,9 @@ init python:
             if 0 < x and x < self.width:
                 self.bsk_pos = max(0, min(x - 150, self.width - 300))
                 self.bsk_rect.x = self.bsk_pos
-screen debug:
+
+screen boutique_bonanza:
     modal True
     add MinigameMintlien(): 
         xalign 0.5
         yalign 0.5
-
-
-label before_main_menu:
-    call screen debug
-    return
