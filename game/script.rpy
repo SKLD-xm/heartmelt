@@ -120,7 +120,7 @@ label start:
     recall anything after that."
     "I lie on my head, feeling a lingering headache from yesterday's occurences."
 
-    play sound "audio/sfx/phone.wav"
+    play sound "audio/phone.ogg"
     
     mc "Oh, my phone..."
     mc "Hello?"
@@ -191,8 +191,13 @@ label start:
     mc "Sigh... well, whatever pays the bills, I guess. Time to head to the lab."
 
     scene bg block with Dissolve (1.0)
+    pause 2.0
 
-
+    "Thank you for playing!"
+    "As of now, Heartmelt is in its early stages."
+    "Will you ever meet the elusive anime girls created from ice cream? Who knows!"
+    "Feel free to enjoy the games in the \"games\" tab in the main menu."
+    "Bye."
     
     # This ends the game.
     return
