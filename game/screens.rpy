@@ -1015,12 +1015,8 @@ screen games():
         vbox:
             spacing 20
             label _("Select a game.")
-
-
-
-
-
-
+            # textbutton _("Boutique Bonanza") action show("boutique_bonanza")
+            textbutton _("Whack-a-mole") action show("whack_a_mole")
 
 ## Help screen (Hidden for now) #################################################################
 ##
