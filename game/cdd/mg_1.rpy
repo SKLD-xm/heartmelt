@@ -6,15 +6,14 @@ init python:
         return a + (b - a) * f(t)
 
     class MinigameMintlien(renpy.Displayable):
-        ### custom private callbacks for lerp functions
+        ### custom private callback for lerp
         @staticmethod 
         def _mv(t, /):
             return _warper.easein_quint(min(1.0, t/2.0))
 
         @staticmethod
-        def _up(a, h, k, t) -> float:
-            return -a*(t-math.sqrt(k/a))**2 + k
-
+        def _up(a, k, t) -> float:
+            return a*(t-math.sqrt(k/a))**2 - 100
 
         def __init__(self, **kwargs):
             
@@ -31,12 +30,12 @@ init python:
             self.girl = Solid("#00F", xysize=(75, 75))
             self.bsk = Solid("#F00", xysize=(300,150))
             self.obj = Solid("#0F0", xysize=(100,100))
-            self.bsk_rect = pygame.Rect((0, -100), (300, 150))
+            self.bsk_rect = pygame.Rect((0, self.height - 150), (300, 150))
 
             self.st_1 = None
             self.clock = {
                 "move": [0, 2], 
-                "object": [0, 2]
+                "object": [0, 1]
             }
 
             self.instances = []
@@ -79,9 +78,13 @@ init python:
                 self.clock["object"][0] -= self.clock["object"][1]
 
             for _ in self.instances:
-                r_obj = renpy.render(self.obj, width, height, st, at)
-                if _[0].y < self.height:
-                    _[0].y = up()
+                _[0].y = self._up(700, 170, _[1])
+                if _[0].y >= self.height:
+                    continue
+                if _[0].colliderect(self.bsk_rect):
+                    print("got it") 
+                else:
+                    r_obj = renpy.render(self.obj, width, height, st, at)
                     r.blit(r_obj, (_[0].x, _[0].y))  
                     self.clean.append(_)
 
@@ -94,7 +97,7 @@ init python:
                 self.bsk_rect.x = self.bsk_pos
 screen debug:
     modal True
-    add MinigameMintlien():
+    add MinigameMintlien(): 
         xalign 0.5
         yalign 0.5
 
