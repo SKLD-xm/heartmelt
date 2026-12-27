@@ -25,11 +25,6 @@ init python:
         trans.yoffset = 15*math.sin(st)*math.cos(st)
         return 0
     
-    def flicker(trans, st, at):
-        trans.alpha = 1 if trans.alpha == 0.0 else 0.0
-        if at > 7 and trans.alpha == 1:
-            return None 
-        return 0.03*math.exp(st)
     
 transform tile:
     subpixel True
@@ -80,8 +75,6 @@ transform slide(t):
     time t
     easein_cubic 2 xoffset 0
 
-transform blink(t, n):
-    function flicker
 
 transform vslide(t, s=1):
     subpixel True

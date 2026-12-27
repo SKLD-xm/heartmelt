@@ -390,7 +390,7 @@ screen main_menu():
     add "mintlien"
     add "images/game_logo.png": 
         xpos 1100 yalign 0.3 
-        at hover, slide(0.85), blink(0.05, 24)
+        at hover, slide(0.85)
 
     add "images/title_framebottom.png":
         at scroll, vslide(0.75)
