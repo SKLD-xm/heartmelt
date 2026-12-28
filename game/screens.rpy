@@ -392,9 +392,9 @@ screen main_menu():
         xpos 1100 yalign 0.3 
         at hover, slide(0.85)
 
-    add "images/title_framebottom.png":
+    add "images/title_framebottom.png" ypos +1:
         at scroll, vslide(0.75)
-    add "images/title_frametop.png":
+    add "images/title_frametop.png" ypos -2:
         at scroll, vslide(0.75, -1)
 
     if gui.show_name:
