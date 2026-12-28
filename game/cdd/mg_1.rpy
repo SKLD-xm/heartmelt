@@ -18,7 +18,7 @@ init python:
         @staticmethod
         def _bimodal(pseudo_l, pseudo_h, l, h):
             while True:
-                n = renpy.random.choice([-1.0, 1.0])*500.0 + renpy.random.gauss(0.0, 250.0) + (pseudo_l+pseudo_h)/2
+                n = renpy.random.choice([-1.0, 1.0])*700.0 + renpy.random.gauss(0.0, 45.0) + (pseudo_l+pseudo_h)/2
                 if l < n < h:
                     return n
 
