@@ -15,6 +15,13 @@ init python:
         def _up(a, k, t) -> float:
             return a*(t-math.sqrt(k/a))**2 - 100
 
+        @staticmethod
+        def _bimodal(pseudo_l, pseudo_h, l, h):
+            while True:
+                n = renpy.random.choice([-1.0, 1.0])*500.0 + renpy.random.gauss(0.0, 250.0) + (pseudo_l+pseudo_h)/2
+                if l < n < h:
+                    return n
+
         def __init__(self, **kwargs):
             
             super(MinigameMintlien, self).__init__(**kwargs)
@@ -22,6 +29,8 @@ init python:
             self.height = 900
 
             self.bsk_pos = 0
+
+            self.score = 0
 
             self.girl_pos = 0
             self.girl_pos_ease = [0, 0]
@@ -34,8 +43,8 @@ init python:
 
             self.st_1 = None
             self.clock = {
-                "move": [0, 2], 
-                "object": [0, 1]
+                "move": [0, 1], 
+                "object": [0, 0.7]
             }
 
             self.instances = []
@@ -43,6 +52,8 @@ init python:
 
         def render(self, width, height, st, at):
 
+            if st >= 60:
+                return renpy.Render(0, 0)
             self.instances = self.clean
             self.clean = []
 
@@ -58,32 +69,40 @@ init python:
             
             if self.clock["move"][0] >= self.clock["move"][1]:
                 self.girl_pos_ease[0] = self.girl_pos
-                self.girl_pos_ease[1] = renpy.random.randint(150, 1450)    
-                self.clock["move"][0] -= self.clock["move"][1]
+                self.girl_pos_ease[1] = self._bimodal(150, 1450, 0, self.width)
+                self.clock["move"][0] = 0
+                self.clock["move"][1] = renpy.random.uniform(0, 0.7) # LOL
             
             self.girl_pos = lerp(self.girl_pos_ease[0], self.girl_pos_ease[1], self._mv, self.clock["move"][0])
+
+            scoreDisplay = Text(f'Score: {self.score}', color="#000")
+            timeDisplay = Text(f'{{size=+15}}{int(st)}{{/size}}{f"{st % 1:.2f}"[1:]} / {{size=-15}}60.00{{/size}}', color="#000")
 
             r = renpy.Render(self.width, self.height)
             
             r_bg = renpy.render(self.bg, width, height, st  , at)
             r_girl = renpy.render(self.girl, width, height, st, at)
             r_bsk = renpy.render(self.bsk, width, height, st, at)
+            r_dis = renpy.render(scoreDisplay, width, height, st, at)
+            r_time = renpy.render(timeDisplay, width, height, st, at)
 
             r.blit(r_bg, (0, 0))
             r.blit(r_girl, (self.girl_pos, 100))
             r.blit(r_bsk, (self.bsk_pos, self.height - 150)) 
+            r.blit(r_dis, (100,100)) 
+            r.blit(r_time, (100,200)) 
 
             if self.clock["object"][0] >= self.clock["object"][1]:
                 self.instances.append([pygame.Rect((self.girl_pos, 0), (100, 100)), 0])
-                self.clock["object"][0] -= self.clock["object"][1]
+                self.clock["object"][0] = 0
+                self.clock["object"][1] = renpy.random.uniform(0.2, 0.8) #
 
             for _ in self.instances:
-                _[0].y = self._up(700, 170, _[1])
+                _[0].y = self._up(1024, 170, _[1])
                 if _[0].y >= self.height:
                     continue
                 if _[0].colliderect(self.bsk_rect):
-                    print("got it")
-                    # do smth idk 
+                    self.score += 1
                 else:
                     r_obj = renpy.render(self.obj, width, height, st, at)
                     r.blit(r_obj, (_[0].x, _[0].y))  
@@ -97,8 +116,20 @@ init python:
                 self.bsk_pos = max(0, min(x - 150, self.width - 300))
                 self.bsk_rect.x = self.bsk_pos
 
+'''
 screen boutique_bonanza:
     modal True
     add MinigameMintlien(): 
         xalign 0.5
         yalign 0.5
+'''
+
+screen debug:
+    modal True
+    add MinigameMintlien(): 
+        xalign 0.5
+        yalign 0.5
+
+label before_main_menu:
+    call screen debug
+    return
