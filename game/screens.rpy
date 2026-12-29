@@ -511,6 +511,8 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
         style "return_button"
 
         action Return()
+        xpos 200
+        ypos 1070
 
     label title
 
@@ -1016,7 +1018,7 @@ screen games():
             spacing 20
             label _("Select a game.")
             textbutton _("Boutique Bonanza") action Show("boutique_bonanza")
-            textbutton _("Whack-a-mole") action ShowMenu("whack_a_mole")
+            text _("Games are a work in progress! `3`")
 
 ## Help screen (Hidden for now) #################################################################
 ##

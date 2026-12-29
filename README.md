@@ -12,14 +12,17 @@ I handled all of the visual direction, which includes drawing all the art and cu
   Hi! I'm a hobbyist musician (foremostly) and scarcely active programmer. I do music much more than I code, but this is certainly not the first time I've worked on anything; though it is the first time I've attempted to write an actual game outside of my encounters with Luau.
 I agreed to using Ren'Py because I thought it would be trivial enough where both of us could work it but also deep enough for it to present a learning experience for me inasmuch as it exposes its Pygame-like API (for creator-defined displayables/CDDs) and allows for custom OpenGL shaders. I wrote all of the code that animates the main menu in GLSL and RenPy's ATL, alongside the one working minigame that operates as a CDD. Certainly, the most challenging part was ~~reading the documentation~~ writing the minigame, as I had to (expectedly) write game logic from scratch (e.g. frame delta time), but that wasn't actually difficult. It was fun to write that, since there is no true game world within Ren'Py - virtually all elements exist as instances of the 'Displayable' class. I am now much more comfortable in Ren'Py than I was a couple of days ago and I hope to carry that knowledge on the next project I'm working on for Taiyaki right now!
 
-# CONTROLS:
+# Controls:
 <p>Only a mouse is truly needed to play the game. This game is only playable on desktop.</p>
 
 <p>When playing a game, right-click or press the escape key to enter the game menu. The game menu gives the following choices:
-  Return: Returns to the game.</p>
 <ul>
+  <li> Return: Returns to the game.</p>
   <li>Save Game: Allows you to save a game by clicking on a save slot.</li>
   <li>Load Game: Allows you to load a game by clicking on a save slot. Clicking on "Auto" accesses the automatic save slots.</li> 
+</ul>
+  <p> Here are the options in the main menu:</p>
+  <ul>
   <li>Preferences: Changes the game preferences (options/configuration)</li>
   <li>Display: Switches between fullscreen and windowed mode.</li>
   <li>Transitions: Controls the display of transitions between game screens.</li>
@@ -30,8 +33,10 @@ I agreed to using Ren'Py because I thought it would be trivial enough where both
   <li>After Choices: Controls if skipping stops upon reaching a menu.</li> 
   <li>Auto-Forward Time: Controls automatic advance. The further to the left this slider is, the shorter the amount of time before   the game advances. All the way to the right means text will never auto-forward.</li> 
   <li>Music, Sound, and Voice Volume: Controls the volume of the Music, Sound effect, and Voice channels, respectively. The further to the right these are, the louder the volume.</li> 
-  
-# KEY AND MOUSE BINDINGS:
+</ul>
+
+# Key and mouse bindings
+<ul>
   <li>Left-click, Enter: Advances through the game, activates menu choices, buttons, and sliders.</li> 
   <li>Space: Advances through the game, but does not activate choices.</li> 
   <li>Arrow Keys: Selects menu choices, buttons, and sliders.</li> 
@@ -46,7 +51,5 @@ I agreed to using Ren'Py because I thought it would be trivial enough where both
   <li>Alt-H, Command-H: Hides (iconifies) the window.</li> 
   <li>Alt-F4, Command-Q: Quits the game.</li> 
   <li>Delete: When a save slot is selected, deletes that save slot.</li> 
-
-
-
-# HOW TO RUN:
+</ul>
+# How to run:
