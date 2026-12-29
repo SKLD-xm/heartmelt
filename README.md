@@ -1,6 +1,6 @@
 # heartmelt
 A prototype: Befriend four cute ice cream humanoids before they melt away in this sweet visual novel. A partner project!
-
+</p>No artificial intelligence has been used in the programming or artwork of this game.</p>
 
 <img src=game/menuscreenshot.png>
 
