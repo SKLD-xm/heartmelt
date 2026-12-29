@@ -511,6 +511,8 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
         style "return_button"
 
         action Return()
+        xpos 200
+        ypos 1070
 
     label title
 

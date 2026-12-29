@@ -92,8 +92,8 @@ image voidlien:
     appear(0.93, 350, 1.00)
 image citrust:
     "images/citrust_splash.png"
-    xcenter 472 ycenter 790 zoom 0.97
-    appear(0.97, 472, 1.00)
+    xcenter 330 ycenter 790 zoom 0.97
+    appear(0.97, 330, 1.00)
 image mintlien:
     "images/mintlien_splash.png"
     xcenter 850 ycenter 784 zoom 1.00
