@@ -28,8 +28,12 @@ label start:
     It is the culmination of years of research and innovation!"
     q "Our Mars Blaster 3 turns anything around you into a human just like you, friend. 
     You're lucky I selected you for such an momentous occasion. Take a gander, will you?"
+
+
     
-    scene bg test with Dissolve(1.0)
+    scene bg test 
+    show mars idle at center
+    with Dissolve(1.0)
 
     "Dr. Mars is looking at me with expecting eyes."
     "I didn't sign up for this at all... but I guess it's better than fetching coffee for my supervisors."
@@ -37,24 +41,34 @@ label start:
     "The.. \"Blaster\" is huge. It takes up most of the room. 
     Strange noises are emanating from it, and suddenly I'm not too sure about this whole thing."
 
+    show mars speak
     d "Whaddya think, pal? You'll be operating it, so I hope you like it."
-
+    show mars idle
     mc "Is this thing safe to operate...?"
-
+    show mars speak
     d "Of course not!"
+    show mars shiny
     d "That's why I'm using you ☺"
+    show mars idle
 
     mc "{i}What?!{/i} ...What do you mean by that?!"
 
+    show mars speak
     d "The radiation you'll be exposed to operating the machine is quite intense, so it should knock
     some years off your life. But let's be honest... you're not doing anything worthwhile past eighty anyway, right?"
-    
+    show mars idle
+
     mc "No, no! I don't agree. Choose someone else!"
     
+    show mars mad
     d "No can do, friend! You signed away all rights to your livelihood when you became an intern. Now, you won't even feel it for the next few months, so relax!!
     You're stressing me out too, you know."
+
     "There's no way this is legal..."
+
+    show mars yell
     d "{b}ANDY!{/b} This lovely person over here needs some persuasion."
+    show mars mad
     d "What did you say your name was again, pal?"
 
     # name input
@@ -65,11 +79,13 @@ label start:
 
     mc "You don't even know my name..?!"
     mc "It's [pname]... but like I said, I didn't sign up for this!"
+    
     "Suddenly, I feel something stab itself into my rear end. What in the world is happening?!"
     "As I turn my head to gauge what assaulted me, I see small forms through the observation window showing the testing chamber."
     "There are four of them, and they're small and colorful... almost like scoops of ice cream."
     "Before I fully comprehend the figure behind me, I feel a wave of tingling sensations wash over my body..."
     
+    show mars idle
     scene bg block with Dissolve(1.5)
 
     "Suddenly, following Dr. Mars's instructions doesn't seem so bad anymore."
@@ -121,10 +137,10 @@ label start:
     "I lie on my head, feeling a lingering headache from yesterday's occurences."
 
     play sound "audio/phone.ogg"
-    
     mc "Oh, my phone..."
     mc "Hello?"
-
+    
+    show mars shadow with dissolve
     d "Wakey wakey, eggs and bakey!!"
     d "How ya feeling, friend?!"
 
@@ -186,6 +202,7 @@ label start:
     pause 1.0
 
     d "HEY! THE PURPLE ONE'S OUT AGAIN!!! ANDY, YOU INCOMPETENT FOOL!!!!"
+    hide mars shadow with dissolve
     "She hangs up the phone."
 
     mc "Sigh... well, whatever pays the bills, I guess. Time to head to the lab."

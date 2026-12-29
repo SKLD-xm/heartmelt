@@ -1018,7 +1018,7 @@ screen games():
             spacing 20
             label _("Select a game.")
             textbutton _("Boutique Bonanza") action Show("boutique_bonanza")
-            text _("Games are a work in progress! `3`")
+            text _("These are minigames intended to be incorporated with the story. They are a work in progress! `3`")
 
 ## Help screen (Hidden for now) #################################################################
 ##
