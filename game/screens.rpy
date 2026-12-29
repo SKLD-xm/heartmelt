@@ -1018,7 +1018,7 @@ screen games():
             spacing 20
             label _("Select a game.")
             textbutton _("Boutique Bonanza") action Show("boutique_bonanza")
-            textbutton _("Whack-a-mole") action ShowMenu("whack_a_mole")
+            text _("Games are a work in progress! `3`")
 
 ## Help screen (Hidden for now) #################################################################
 ##
