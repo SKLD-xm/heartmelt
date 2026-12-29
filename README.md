@@ -1,2 +1,51 @@
 # heartmelt
-Befriend four cute ice cream humanoids before they melt away. A partner project!
+A prototype: Befriend four cute ice cream humanoids before they melt away in this sweet visual novel. A partner project!
+
+The idea for this game was originally created 3 years ago! Although most of them haven't made an occurrence, all of the characters in this game are original characters we've made bonded together over. This is our first time developing a game together, and we thought there would be no other perfect contender for our first game. Below are personal reasons why we've made this game and use the Ren'Py engine in particular:
+
+## 2by/tobie/nyanpixels:
+  I'm a complete coding newbie!!! This is the first coding project I've ever worked on ^_^
+I decided to use Ren'Py, as it is even easier than Python and is therefore a great way to start learning how to think in code.
+I handled all of the visual direction, which includes drawing all the art and customizing the UI (I didn't do the animations, though). I also wrote the script and planned out every aspect of the project. The most challenging part was writing the main menu, as there was a lot of confusing language being thrown around and I had to jump around files a lot! ><;
+
+## sata/skld-xm:
+
+
+# CONTROLS:
+<p>Only a mouse is truly needed to play the game. This game is only playable on desktop.</p>
+
+<p>When playing a game, right-click or press the escape key to enter the game menu. The game menu gives the following choices:
+  Return: Returns to the game.</p>
+<ul>
+  <li>Save Game: Allows you to save a game by clicking on a save slot.</li>
+  <li>Load Game: Allows you to load a game by clicking on a save slot. Clicking on "Auto" accesses the automatic save slots.</li> 
+  <li>Preferences: Changes the game preferences (options/configuration)</li>
+  <li>Display: Switches between fullscreen and windowed mode.</li>
+  <li>Transitions: Controls the display of transitions between game screens.</li>
+  <li>Text Speed: Controls the rate at which text displays. The further to the right this slider is, the faster the text will display. All the way to the right causes text to be shown instantly.</li>
+  <li>Joystick: Lets you control the game using a joystick.</li> 
+  <li>Skip: Chooses between skipping messages that have been already seen (in any play through the game), and skipping all messages.</li> 
+  <li>Begin Skipping: Returns to the game, while skipping.</li> 
+  <li>After Choices: Controls if skipping stops upon reaching a menu.</li> 
+  <li>Auto-Forward Time: Controls automatic advance. The further to the left this slider is, the shorter the amount of time before   the game advances. All the way to the right means text will never auto-forward.</li> 
+  <li>Music, Sound, and Voice Volume: Controls the volume of the Music, Sound effect, and Voice channels, respectively. The further to the right these are, the louder the volume.</li> 
+  
+# KEY AND MOUSE BINDINGS:
+  <li>Left-click, Enter: Advances through the game, activates menu choices, buttons, and sliders.</li> 
+  <li>Space: Advances through the game, but does not activate choices.</li> 
+  <li>Arrow Keys: Selects menu choices, buttons, and sliders.</li> 
+  <li>Ctrl: Causes skipping to occur while the ctrl key is held down.</li> 
+  <li>Tab: Toggles skipping, causing it to occur until tab is pressed again.</li> 
+  <li>Mousewheel-Up, PageUp: Causes rollback to occur. Rollback reverses the game back in time, showing prior text and even allowing   menu choices to be changed.</li> 
+  <li>Mousewheel-Down, PageDown:Causes rollforward to occur, cancelling out a previous rollback.</li> 
+  <li>Right-click, Escape: Enters the game menu. When in the game menu, returns to the game.</li> 
+  <li>Middle-click, H: Hides the text window and other transient displays.</li> 
+  <li>F: Toggles fullscreen mode. </li>
+  <li>S: Takes a screenshot.</li>
+  <li>Alt-H, Command-H: Hides (iconifies) the window.</li> 
+  <li>Alt-F4, Command-Q: Quits the game.</li> 
+  <li>Delete: When a save slot is selected, deletes that save slot.</li> 
+
+
+
+# HOW TO RUN:
