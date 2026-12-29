@@ -290,7 +290,7 @@ style quick_button_text:
 
 screen fade(d, t):
     add "images/bg block.png"
-    timer t action [Hide("bg block"), d]
+    timer t action [Hide("fade"), d]
 
 screen navigation():
     
@@ -313,12 +313,8 @@ screen navigation():
 
             else:
                 textbutton _("History") action ShowMenu("history")
-
                 textbutton _("Save") action ShowMenu("save")
-
-            textbutton _("Load") action ShowMenu("load")
-            
-            textbutton _("About") action ShowMenu("about")
+                textbutton _("Load") action ShowMenu("load")
 
         # column 2
         vbox:
