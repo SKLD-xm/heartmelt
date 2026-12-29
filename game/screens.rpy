@@ -339,7 +339,7 @@ screen navigation():
             if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
                 ## Help isn't necessary or relevant to mobile devices.
-                textbutton _("Games") action ShowMenu("games")
+                textbutton _("Games") action Show("games")
 
             if renpy.variant("pc"):
 
@@ -1018,7 +1018,7 @@ screen games():
             spacing 20
             label _("Select a game.")
             textbutton _("Boutique Bonanza") action Show("boutique_bonanza")
-            textbutton _("Whack-a-mole") action Show("whack_a_mole")
+            textbutton _("Whack-a-mole") action ShowMenu("whack_a_mole")
 
 ## Help screen (Hidden for now) #################################################################
 ##
