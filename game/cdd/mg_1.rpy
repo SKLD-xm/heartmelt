@@ -1,3 +1,5 @@
+default mg_1on = False
+
 init python:
     import math
     import pygame
@@ -52,8 +54,12 @@ init python:
 
         def render(self, width, height, st, at):
 
-            if st >= 60:
+            if st >= 60 or (not store.mg_1on):
+                self.instances = []
+                self.clean = []
+                renpy.hide_screen("boutique_bonanza")
                 return renpy.Render(0, 0)
+
             self.instances = self.clean
             self.clean = []
 
@@ -95,10 +101,10 @@ init python:
             if self.clock["object"][0] >= self.clock["object"][1]:
                 self.instances.append([pygame.Rect((self.girl_pos, 0), (100, 100)), 0])
                 self.clock["object"][0] = 0
-                self.clock["object"][1] = renpy.random.uniform(0.2, 0.8) #
+                self.clock["object"][1] = renpy.random.uniform(0.2, 0.8) 
 
             for _ in self.instances:
-                _[0].y = self._up(1024, 170, _[1])
+                _[0].y = self._up(4096, 170, _[1])
                 if _[0].y >= self.height:
                     continue
                 if _[0].colliderect(self.bsk_rect):
@@ -116,20 +122,13 @@ init python:
                 self.bsk_pos = max(0, min(x - 150, self.width - 300))
                 self.bsk_rect.x = self.bsk_pos
 
-'''
 screen boutique_bonanza:
     modal True
+    on "show" action SetVariable("mg_1on", True)
+    on "hide" action SetVariable("mg_1on", False)
     add MinigameMintlien(): 
         xalign 0.5
         yalign 0.5
-'''
-
-screen debug:
-    modal True
-    add MinigameMintlien(): 
-        xalign 0.5
-        yalign 0.5
-
-label before_main_menu:
-    call screen debug
-    return
+    vbox:
+        align (0.85, 0.85)
+        textbutton "Back" action [SetVariable("mg_1on", False), Hide("boutique_bonanza")]
