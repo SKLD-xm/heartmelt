@@ -53,4 +53,6 @@ Certainly, the most challenging part was ~~reading the documentation~~ writing t
   <li>Alt-F4, Command-Q: Quits the game.</li> 
   <li>Delete: When a save slot is selected, deletes that save slot.</li> 
 </ul>
-# How to run:
+
+# How to play:
+  <p>After you open the game (your desktop may give you a warning- press on!), you can click to navigate the main menu. You can go to preferences to change your preferred settings, then simply click start to start the story (which is still a prototype)!</p>
