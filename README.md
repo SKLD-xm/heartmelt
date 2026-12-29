@@ -1,6 +1,10 @@
 # heartmelt
 A prototype: Befriend four cute ice cream humanoids before they melt away in this sweet visual novel. A partner project!
 
+
+<img src=game/menuscreenshot.png>
+
+
 The idea for this game was originally created 3 years ago! Although most of them haven't made an occurrence, all of the characters in this game are original characters we've made bonded together over. This is our first time developing a game together, and we thought there would be no other perfect contender for our first game. Below are personal reasons why we've made this game and use the Ren'Py engine in particular:
 
 ## 2by/tobie/nyanpixels:
@@ -12,6 +16,9 @@ I handled all of the visual direction, which includes drawing all the art and cu
 Hi! I'm a hobbyist musician (foremostly) and scarcely active programmer. I do music much more than I code, but this is certainly not the first time I've worked on anything; though it is the first time I've attempted to write an actual game outside of my encounters with Luau. I wrote the music (only one song, oops!) and created some of the uncredited SFX for this game.<br>
 I agreed to using Ren'Py because I thought it would be trivial enough where both of us could work it but also deep enough for it to present a learning experience for me inasmuch as it exposes its Pygame-like API (for creator-defined displayables/CDDs) and allows for custom OpenGL shaders. I wrote all of the code that animates the main menu in GLSL and RenPy's ATL, alongside the one working minigame that operates as a CDD.<br>
 Certainly, the most challenging part was ~~reading the documentation~~ writing the minigame, as I had to (expectedly) write game logic from scratch (e.g. frame delta time), but that wasn't actually difficult. It was fun to write that, since there is no true game world within Ren'Py - virtually all elements exist as instances of the 'Displayable' class. I am now much more comfortable in Ren'Py than I was a couple of days ago and I hope to carry that knowledge on the next project I'm working on for Taiyaki right now! 
+
+<img src=game/gamescreenshot.png>
+
 
 # Controls:
 <p>Only a mouse is truly needed to play the game. This game is only playable on desktop.</p>
