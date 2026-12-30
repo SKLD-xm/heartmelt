@@ -61,5 +61,7 @@ Certainly, the most challenging part was ~~reading the documentation~~ writing t
   <li>Delete: When a save slot is selected, deletes that save slot.</li> 
 </ul>
 
-# How to play:
-  <p>After you open the game (your desktop may give you a warning- press on!), you can click to navigate the main menu. You can go to preferences to change your preferred settings, then simply click start to start the story (which is still a prototype)!</p>
+# How to run and play:
+  <p>Head to <a href= "https://nyanpixels.itch.io/heartmelt">https://nyanpixels.itch.io/heartmelt</a>. There, download the game ("Heartmelt-1.0-pc.zip" if you use Windows, "Heartmelt-1.0-mac.zip" if you are using a Mac device). The downloaded ZIP will usually be in your "Downloads" folder. Right-click the file and extract the ZIP. Now, open your extracted folder. Inside you will find various files- "Heartmelt" is the one you need to open to play the game (it has no .py or .sh ending). Its type should be listed as an Application.</p>
+    
+  <p> After you open the game (your desktop may give you a warning- press on!), you can click to navigate the main menu. You can go to preferences to change your preferred settings, then simply click start to start the story (which is still a prototype)!</p>
