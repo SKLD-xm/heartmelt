@@ -21,7 +21,7 @@ Certainly, the most challenging part was ~~reading the documentation~~ writing t
 
 
 # Controls:
-<p>Only a mouse is truly needed to play the game. This game is only playable on desktop.</p>
+<p>Only a mouse is truly needed to play the game. This game is only playable on computers</p>
 
 <p>When playing a game, right-click or press the escape key to enter the game menu. The game menu gives the following choices:
 <ul>
